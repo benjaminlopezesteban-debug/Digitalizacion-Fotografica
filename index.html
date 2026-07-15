@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria en Sal — Exposición de digitalización fotográfica</title>
+<meta name="description" content="Proyecto de digitalización fotográfica comunitaria — Junta de Vecinos Los Claveles IV, Maipú. Responsable: Benjamín López Flores.">
+<link rel="stylesheet" href="_ds/broadsheet-15994c89-8cda-4cbe-8384-96642c6641a4/styles.css">
+<style>
+    :root { --leading: 28px; --half: 14px; --edge: clamp(20px, 5vw, 72px); --measure: 60ch;
+      --color-text: #1a1918; --cafe: #8a5e34; --cafe-soft: #c9ab86; --ink: #1a1918; }
+    body { margin: 0; text-wrap: pretty; color: var(--color-text); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--edge); }
+    .nav { padding-inline: max(var(--edge), calc((100% - 1180px) / 2 + var(--edge))); }
+    .kicker { display: block; font-size: 13px; line-height: var(--half); letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--cafe); font-feature-settings: "tnum" 1;
+      margin: 0 0 calc(var(--leading) - var(--half)); }
+
+    .hero { padding: calc(3.5 * var(--leading)) 0 calc(2.5 * var(--leading)); position: relative; overflow: hidden; }
+    .deco-band { position: absolute; pointer-events: none; height: 640px; transform: rotate(24deg);
+      transform-origin: top right; border-radius: 2px; }
+    .deco-band.b1 { top: calc(-2 * var(--leading)); right: 4%; width: 64px;
+      background: color-mix(in srgb, var(--cafe-soft) 42%, transparent); }
+    .deco-band.b2 { top: calc(-2 * var(--leading)); right: 11%; width: 26px;
+      background: color-mix(in srgb, var(--cafe-soft) 26%, transparent); }
+    .deco-band.b3 { bottom: calc(-2 * var(--leading)); left: 4%; width: 64px;
+      background: color-mix(in srgb, var(--cafe-soft) 42%, transparent);
+      transform: rotate(-24deg); transform-origin: bottom left; }
+    .deco-band.b4 { bottom: calc(-2 * var(--leading)); left: 11%; width: 26px;
+      background: color-mix(in srgb, var(--cafe-soft) 26%, transparent);
+      transform: rotate(-24deg); transform-origin: bottom left; }
+    @media (max-width: 880px) { .deco-band { display: none; } }
+    .display { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(40px, 5.6vw, 74px);
+      line-height: clamp(43px, 6.05vw, 80px); letter-spacing: -0.02em; margin: 0; margin-left: -0.035em; color: var(--ink);
+      text-box: trim-both cap alphabetic; max-width: 20ch; position: relative; }
+    .hero .sub { font-size: 17px; line-height: var(--leading); max-width: 88ch;
+      margin: calc(1.5 * var(--leading) - 1cap) 0 0; color: var(--ink);
+      text-box: trim-both cap alphabetic; position: relative; }
+    .hero .meta-row { display: flex; gap: calc(2.5 * var(--leading)); flex-wrap: wrap; margin-top: var(--leading); }
+    .hero .meta-row div p:first-child { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0; }
+    .hero .meta-row div p:last-child { font-size: 17px; font-family: var(--font-heading); font-weight: var(--font-heading-weight); margin: 4px 0 0; }
+
+    .intro { padding: calc(2.5 * var(--leading)) 0; }
+    .intro .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--leading) clamp(24px, 5vw, 96px);
+      margin-top: calc(var(--leading) - var(--half)); }
+    .intro h2 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: var(--leading);
+      margin: 0; color: var(--ink); text-box: trim-both cap alphabetic; }
+    .intro p { font-size: 15.5px; line-height: var(--leading); margin: calc(var(--leading) - 1cap) 0 0;
+      color: var(--ink); text-align: justify; hyphens: auto;
+      hyphenate-limit-chars: 6 3 3; text-box: trim-both cap alphabetic; }
+
+    .gallery { padding: calc(1 * var(--leading)) 0 calc(3 * var(--leading)); }
+    .gallery-head { margin-bottom: calc(2 * var(--leading)); }
+    .gallery-head h2 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 32px;
+      line-height: calc(1.4 * var(--leading)); margin: 0; color: var(--ink); letter-spacing: -0.015em; text-box: trim-both cap alphabetic; }
+    .pieces { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 72px); align-items: start; }
+    .pieces.stacked { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; gap: calc(3 * var(--leading)); }
+    .piece { display: flex; flex-direction: column; gap: calc(var(--leading) - var(--half)); }
+    .piece figure { margin: 0; }
+    .piece figure.halftone { display: flex; justify-content: center; }
+    .piece figure.halftone img { display: block; height: auto; max-width: 100%; }
+    .piece figure.matted-rot { width: 100%; box-sizing: border-box; background: #fdfcfa; padding: clamp(14px, 2.4vw, 24px); max-width: 600px;
+      margin: 0 auto; box-shadow: var(--shadow-sm); }
+    .piece figure.matted-rot .rot-box { position: relative; width: 100%; aspect-ratio: 4928 / 3264; overflow: hidden; }
+    .piece figure.matted-rot .rot-box img { position: absolute; top: 50%; left: 50%; width: 66.23%; height: auto;
+      max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
+    .piece figure.matted { width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch;
+      background: #fdfcfa; padding: clamp(14px, 2.4vw, 24px); max-width: 480px; margin: 0 auto; box-shadow: var(--shadow-sm); }
+    .piece figure.matted img { display: block; width: 100%; height: auto; }
+    .piece figcaption { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: color-mix(in srgb, var(--color-text) 60%, transparent); text-align: center;
+      margin-top: 10px; font-feature-settings: "tnum" 1; }
+    .piece .num { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 14px; letter-spacing: 0.06em;
+      color: var(--cafe); text-transform: uppercase; margin: 0; }
+    .piece h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 23px; line-height: calc(1.2 * var(--leading));
+      margin: 0; color: var(--ink); text-box: trim-both cap alphabetic; }
+    .piece .story { font-size: 15.5px; line-height: var(--leading); color: var(--ink);
+      text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3; margin: 0; }
+    .factsheet dl { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--half); margin: 0; }
+    .factsheet dt { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: color-mix(in srgb, var(--color-text) 55%, transparent); font-family: var(--font-body); }
+    .factsheet dd { font-size: 14px; margin: 0; font-family: var(--font-body); }
+
+    @media (max-width: 880px) {
+      .intro .cols { grid-template-columns: 1fr; }
+      .pieces { grid-template-columns: 1fr; }
+    }
+
+    .process { padding: calc(2.5 * var(--leading)) 0 calc(2.5 * var(--leading)); }
+    .process h2 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: var(--leading);
+      margin: 0; color: var(--ink); text-box: trim-both cap alphabetic; }
+    .process .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(1.5 * var(--leading)) clamp(24px, 4vw, 64px);
+      margin-top: calc(var(--leading) - var(--half)); }
+    .process .step .n { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; color: var(--cafe); margin: 0 0 4px; }
+    .process .step h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 18px; margin: 0; color: var(--ink);
+      text-box: trim-both cap alphabetic; }
+    .process .step p { font-size: 15px; line-height: var(--leading); margin: 6px 0 0;
+      color: var(--ink); text-align: justify; hyphens: auto; }
+    @media (max-width: 720px) { .process .steps { grid-template-columns: 1fr; } }
+
+    .team { padding: calc(1 * var(--leading)) 0 calc(2 * var(--leading)); }
+    .team h2 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 24px; line-height: var(--leading);
+      margin: 0; color: var(--ink); text-box: trim-both cap alphabetic; }
+    .team .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--leading) clamp(24px, 5vw, 96px);
+      margin-top: calc(var(--leading) - var(--half)); }
+    .team p { font-size: 15.5px; line-height: var(--leading); margin: 0;
+      color: var(--ink); text-align: justify; hyphens: auto;
+      hyphenate-limit-chars: 6 3 3; }
+    .team ul { margin: calc(var(--leading) - 1cap) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .team li { font-size: 15.5px; line-height: var(--leading); color: var(--ink); }
+    .team li strong { font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-text); }
+    @media (max-width: 880px) { .team .cols { grid-template-columns: 1fr; } }
+
+    .author { padding: calc(2 * var(--leading)) 0 calc(1 * var(--leading)); border-top: 1px solid var(--color-divider); }
+    .author .cols { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--leading) clamp(24px, 5vw, 96px);
+      align-items: start; margin-top: calc(var(--leading) - var(--half)); }
+    .author .name { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px;
+      line-height: calc(1.2 * var(--leading)); margin: 0; color: var(--ink); text-box: trim-both cap alphabetic; }
+    .author .role { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cafe); margin: 8px 0 0; }
+    .author p { font-size: 15.5px; line-height: var(--leading); margin: 0; color: var(--ink);
+      text-align: justify; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+    .author .contact { margin: calc(var(--leading) - 1cap) 0 0; display: flex; flex-direction: column; gap: 4px; }
+    .author .contact dt { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+    .author .contact a { font-size: 15px; color: var(--cafe); text-decoration: none; }
+    .author .contact a:hover { text-decoration: underline; }
+    @media (max-width: 880px) { .author .cols { grid-template-columns: 1fr; } }
+
+    .close { padding: calc(2.5 * var(--leading)) 0; }
+    .close .close-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--leading) clamp(24px, 5vw, 96px); align-items: center; }
+    @media (max-width: 880px) { .close .close-grid { grid-template-columns: 1fr; } .close .photo-pile { display: none; } }
+    .photo-pile { position: relative; height: 300px; }
+    .photo-pile .mini-mat { position: absolute; background: #fdfcfa; box-shadow: var(--shadow-md);
+      padding: 10px 10px 30px; width: 150px; }
+    .photo-pile .mini-mat .ph { width: 100%; height: 140px; }
+    .photo-pile .m1 { top: 18px; left: 8%; transform: rotate(-7deg); }
+    .photo-pile .m1 .ph { background: color-mix(in srgb, var(--cafe-soft) 38%, transparent); }
+    .photo-pile .m2 { top: 64px; left: 38%; transform: rotate(5deg); z-index: 2; }
+    .photo-pile .m2 .ph { background: color-mix(in srgb, var(--cafe-soft) 55%, transparent);
+      display: flex; align-items: center; justify-content: center; }
+    .photo-pile .m3 { top: 120px; left: 16%; transform: rotate(-2deg); z-index: 3; }
+    .photo-pile .m3 .ph { background: color-mix(in srgb, var(--cafe-soft) 24%, transparent);
+      display: flex; align-items: center; justify-content: center; }
+    .photo-pile .q { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+      font-size: 44px; color: var(--cafe); }
+    .close h2 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 32px;
+      line-height: calc(1.4 * var(--leading)); margin: 0; color: var(--ink); letter-spacing: -0.015em;
+      text-box: trim-both cap alphabetic; max-width: 24ch; }
+    .close p { font-size: 16px; line-height: var(--leading); max-width: var(--measure);
+      color: var(--ink); margin: calc(var(--leading) - 1cap) 0 0; text-box: trim-both cap alphabetic; }
+    .close .cta { margin-top: var(--leading); display: flex; align-items: baseline; gap: var(--half); flex-wrap: wrap; }
+    .close .cta .label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: color-mix(in srgb, var(--ink) 55%, transparent); }
+    .close .cta a { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 19px;
+      color: var(--cafe); text-decoration: none; border-bottom: 1px solid var(--cafe); }
+    .close .cta a:hover { color: var(--color-accent-700); border-color: var(--color-accent-700); }
+    footer { padding: calc(1.5 * var(--leading)) 0 calc(2 * var(--leading)); font-size: 13px; line-height: var(--leading);
+      color: color-mix(in srgb, var(--color-text) 60%, transparent); }
+    footer span { font-size: 13px !important; }
+
+    .deco-strip { position: relative; height: 200px; overflow: hidden; }
+    .deco-strip .deco-band { position: absolute; height: 640px; border-radius: 2px; }
+    .deco-strip .s1 { bottom: -110px; right: 8%; width: 64px;
+      background: color-mix(in srgb, var(--cafe-soft) 42%, transparent);
+      transform: rotate(24deg); transform-origin: bottom right; }
+    .deco-strip .s2 { bottom: -110px; right: 14%; width: 26px;
+      background: color-mix(in srgb, var(--cafe-soft) 26%, transparent);
+      transform: rotate(24deg); transform-origin: bottom right; }
+  </style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <span class="nav-brand">Junta de Vecinos Claveles IV</span>
+  
+  
+</nav>
+
+<div class="wrap">
+
+  <section class="hero" data-screen-label="Portada">
+    <div class="deco-band b1" aria-hidden="true"></div>
+    <div class="deco-band b2" aria-hidden="true"></div>
+    <div class="deco-band b3" aria-hidden="true"></div>
+    <div class="deco-band b4" aria-hidden="true"></div>
+    <span class="kicker">Proyecto de digitalización fotográfica comunitaria</span>
+    <h1 class="display">Memoria Popular, guardada por todos.</h1>
+    <p class="sub">Este espacio se desarrolló con la intención de resguardar las memorias de grupos familiares y personales y, en el marco de este proceso, dotarlas de valor histórico como memorias populares: reflejo de una experiencia colectiva que marca a generaciones enteras. Nos guía la convicción de que la densidad de las experiencias de vida de la ciudadanía y su historicidad son elementos centrales en la formación de identidades futuras y en la cohesión social del presente.</p>
+    <div class="meta-row">
+      <div><p>Período</p><p>Década de 1970</p></div>
+      <div><p>Origen</p><p>Chile</p></div>
+      <div><p>Procedencia</p><p>Donación particular</p></div>
+      <div><p>Piezas exhibidas</p><p>2 fotografías</p></div>
+    </div>
+  </section>
+
+  <section class="intro" id="coleccion">
+    <span class="kicker">Sobre el proyecto</span>
+    <div class="cols">
+      <div>
+        <h2>Por qué digitalizar</h2>
+        <p>Las fotografías familiares generalmente pertenecen al ámbito de lo privado: en ellas se resguarda la memoria de un pequeño grupo o de un individuo, y así quedan aisladas de otras experiencias similares que, en su conjunto, hablan de los procesos sociales e históricos. De ahí una triple necesidad: primero, preservar la imagen contenida en la fotografía; segundo, dotarla de contenido mediante las experiencias personales; tercero, vincularla con otras memorias.</p>
+      </div>
+      <div>
+        <h2>Un archivo comunitario</h2>
+        <p>Cada imagen aquí fue prestada, no comprada ni heredada por una institución. Sus dueños las trajeron, contaron lo que sabían de ellas, y las recibieron de vuelta digitalizadas para seguir viviendo en sus propias familias, además de en esta memoria compartida.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="gallery-head">
+      <span class="kicker">EXHIBICIÓN</span>
+      <h2>Desde el Bío-Bío a Santiago</h2>
+    </div>
+    <div class="pieces stacked">
+
+      <article class="piece">
+        <figure class="plate matted">
+          <img src="assets/foto-1.jpg" alt="Dos niños de pie frente a una pared de madera, retrato en blanco y negro coloreado a mano">
+          <figcaption>Donación: R. Beltrán R. · 1974</figcaption>
+        </figure>
+        <p class="num">Pieza 01</p>
+        <h3>Los hermanos del patio</h3>
+        <p class="story">Fotografía donada por la Sra. Ruth Beltrán Rodríguez, en la que presenta a sus dos hermanos posando tomados de la mano frente al tablado de madera de su casa de campo. Tomada en vísperas de Navidad del año 1974, en la comuna de Santa Juana, Provincia de Concepción. Las manchas oxidadas y el doblez vertical son huellas de casi cincuenta años guardada en papel, y forman parte de su historia material.</p>
+        <div class="factsheet">
+          <dl>
+            <dt>Lugar</dt><dd>Región del Bío-Bío / Santa Juana</dd>
+            <dt>Año</dt><dd>1974</dd>
+            <dt>Donante</dt><dd>Beltrán Rodríguez, Ruth Clemencia</dd>
+            <dt>Formatos</dt><dd>Fotografía</dd>
+            <dt>Color o cromía</dt><dd>Blanco y negro</dd>
+            <dt>Estilo</dt><dd>Retrato</dd>
+            <dt>Forma</dt><dd>Apaisada</dd>
+            <dt>Proceso fotográfico</dt><dd>Análoga</dd>
+            <dt>Temas</dt><dd>Campo / Infancia / Niño</dd>
+            <dt>Autor</dt><dd>Benjamín López</dd>
+            <dt>Colaborador</dt><dd>Junta Vecinos los Claveles IV</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="piece">
+        <figure class="plate matted-rot">
+          <div class="rot-box">
+            <img src="assets/foto-2.jpg" alt="Retrato grupal de cuatro personas en un living, fotografía en blanco y negro">
+          </div>
+          <figcaption>Donación: E. Salinas O. · 1971–1974</figcaption>
+        </figure>
+        <p class="num">Pieza 02</p>
+        <h3>Salida de Verano</h3>
+        <p class="story">Fotografía donada por el Sr. Esteban Salinas Oyarzo, en la que se muestra a él junto a su madre y sus hermanos menores en la estación de trenes de la comuna de Santa Fe, Provincia del Bío-Bío, como recuerdo de una salida de verano. Fechada en torno a los años 1971–1974. El papel conserva su esquina doblada desde el revelado y una mancha antigua en la parte superior izquierda, señales de un álbum familiar hojeado durante décadas.</p>
+        <div class="factsheet">
+          <dl>
+            <dt>Lugar</dt><dd>Región del Bío-Bío / Santa Fe</dd>
+            <dt>Tiempo</dt><dd>1971 – 1974</dd>
+            <dt>Donante</dt><dd>Salinas Oyarzo, Esteban Emerito</dd>
+            <dt>Formatos</dt><dd>Fotografía</dd>
+            <dt>Color o cromía</dt><dd>Blanco y negro</dd>
+            <dt>Estilo</dt><dd>Retrato</dd>
+            <dt>Forma</dt><dd>Apaisada</dd>
+            <dt>Proceso fotográfico</dt><dd>Análoga</dd>
+            <dt>Temas</dt><dd>Infancia / Niña / Niño</dd>
+            <dt>Autor</dt><dd>Benjamín López</dd>
+            <dt>Colaborador</dt><dd>Junta Vecinos los Claveles IV</dd>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="process" id="proceso">
+    <span class="kicker">Metodología</span>
+    <h2>Cómo se digitalizó cada fotografía</h2>
+    <div class="steps">
+      <div class="step">
+        <p class="n">01</p>
+        <h4>Recepción y registro</h4>
+        <p>Cada donante entrega la fotografía en mano y describe lo que recuerda: quiénes son las personas, el lugar, el año aproximado. Ese relato se registra junto a la imagen.</p>
+      </div>
+      <div class="step">
+        <p class="n">02</p>
+        <h4>Digitalización fotográfica en plano</h4>
+        <p>Se digitaliza mediante fotografía en plano a alta resolución, sin recortes ni retoques de color, preservando manchas, pliegues y demás huellas del tiempo.</p>
+      </div>
+      <div class="step">
+        <p class="n">03</p>
+        <h4>Devolución y archivo</h4>
+        <p>El original y una copia digital se devuelven a su dueño de inmediato. La copia digital y el relato oral quedan resguardados en el archivo digital comunitario, disponibles para la familia y para esta memoria compartida.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="close" id="participa">
+    <div class="close-grid">
+      <div>
+        <span class="kicker">Participa</span>
+        <h2>¿Tienes una fotografía de esa época guardada en casa?</h2>
+        <p>Estas dos fotografías son una muestra del archivo fotográfico comunitario en formación. Si conservas una imagen de esos años —en un álbum, una caja o un cajón—, este proyecto también está pensado para ella: la digitalizamos, registramos su historia y te la devolvemos de inmediato.</p>
+        <div class="cta">
+          <span class="label">Escríbenos</span>
+          <a href="mailto:benjamin.lopezesteban@gmail.com">+56935620840</a>
+        </div>
+      </div>
+      <div class="photo-pile" aria-hidden="true">
+        <div class="mini-mat m1"><div class="ph"></div></div>
+        <div class="mini-mat m2"><div class="ph"><svg width="56" height="56" viewBox="0 0 256 256" fill="var(--cafe)"><path d="M208 56h-27.72l-13.63-20.44A8 8 0 0 0 160 32H96a8 8 0 0 0-6.65 3.56L75.71 56H48a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h160a24 24 0 0 0 24-24V80a24 24 0 0 0-24-24Zm-80 128a44 44 0 1 1 44-44 44 44 0 0 1-44 44Z" opacity="0.25"></path><path d="M208 48h-23.44l-11.27-16.91A16 16 0 0 0 160 24H96a16 16 0 0 0-13.31 7.12L71.43 48H48a32 32 0 0 0-32 32v112a32 32 0 0 0 32 32h160a32 32 0 0 0 32-32V80a32 32 0 0 0-32-32Zm16 144a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V80a16 16 0 0 1 16-16h27.72a8 8 0 0 0 6.66-3.56L96 40h64l13.62 20.44a8 8 0 0 0 6.66 3.56H208a16 16 0 0 1 16 16ZM128 88a52 52 0 1 0 52 52 52.06 52.06 0 0 0-52-52Zm0 88a36 36 0 1 1 36-36 36 36 0 0 1-36 36Z"></path></svg></div></div>
+        <div class="mini-mat m3"><div class="ph"><span class="q">?</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="author" id="responsable">
+    <span class="kicker">Responsable del proyecto</span>
+    <div class="cols">
+      <div>
+        <p class="name">Benjamín López Flores</p>
+        
+        <dl class="contact">
+          <dt>Contacto</dt>
+          <dd><a href="mailto:benjamin.lopezesteban@gmail.com">benjamin.lopezesteban@gmail.com</a></dd>
+        </dl>
+      </div>
+      <div>
+        <p>Licenciado en Historia por la Universidad de Concepción y Diplomado en Archivística por la Universidad de Chile; actualmente cursando Ingeniería en Informática en el Instituto Duoc. Este esfuerzo es fruto de la disposición de los vecinos de la villa Los Claveles IV de Maipú a apoyar y participar en las diversas ideas, propuestas y trabajos que nacen desde la comunidad, y de su sensible voluntad de mostrar parte de sus experiencias a las nuevas generaciones.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer><span style="color: rgb(150, 119, 79);">Las fotografías utilizadas en esta muestra cuentan con el explícito consentimiento de sus propietarios.</span> — proyecto de digitalización fotográfica comunitaria, Chile.</footer>
+
+  <div class="deco-strip" aria-hidden="true">
+    <div class="deco-band s1"></div>
+    <div class="deco-band s2"></div>
+  </div>
+</div>
+
+
+</body>
+</html>
